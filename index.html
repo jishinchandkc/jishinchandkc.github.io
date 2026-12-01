@@ -180,7 +180,7 @@ h2 {
 .journey:not(.js) .j-track + .j-cap { margin-top: 1.2rem; }
 .j-track { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
 .j-track[hidden] { display: none; }
-.j-step { --c: var(--muted); flex: 1 1 0; min-width: 0; position: relative; padding: 0.8rem 0.85rem 0.9rem; background: var(--paper); border: 1px solid var(--line); transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; }
+.j-step { --c: var(--muted); flex: 1 1 0; min-width: 0; position: relative; padding: 0.8rem 0.85rem 0.9rem; background: var(--paper); border: 1px solid var(--line); transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; }
 .j-step + .j-step { margin-left: 2.4rem; }
 .j-step + .j-step::before { content: ""; position: absolute; left: -2.4rem; top: 50%; width: 2.4rem; height: 2px; margin-top: -1px; background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); transition: background 0.3s ease; }
 .j-step + .j-step::after { content: ""; position: absolute; left: -0.45rem; top: calc(50% - 5px); border: 5px solid transparent; border-left: 7px solid var(--c); border-right: 0; transition: border-color 0.3s ease; }
@@ -188,7 +188,7 @@ h2 {
 .j-ico { display: block; width: 1.7rem; height: 1.7rem; margin-bottom: 0.5rem; fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s ease; }
 .j-step b { display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
 .j-step span { display: block; margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .j-step:hover { border-color: var(--accent); transform: translateY(-2px); }
 }
 @media print { .journey .j-bar { display: none !important; } .journey .j-track[hidden] { display: flex; margin-top: 1.2rem; } .journey .j-cap { display: block !important; } }
@@ -204,11 +204,11 @@ h2 {
 .fs:focus-visible .fbody { stroke: var(--accent); stroke-width: 2; }
 .funnel.pending .fs { opacity: 0; transform: translateY(-18px); }
 .funnel.pending .flabels span { opacity: 0; }
-.fs:nth-of-type(2) { transition-delay: 0.2s, 0.2s, 0s, 0s; }
-.fs:nth-of-type(3) { transition-delay: 0.4s, 0.4s, 0s, 0s; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+.funnel.revealing .fs:nth-of-type(2) { transition-delay: 0.2s, 0.2s, 0s, 0s; }
+.funnel.revealing .fs:nth-of-type(3) { transition-delay: 0.4s, 0.4s, 0s, 0s; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .funnel:hover .fs:not(:hover) { opacity: 0.55; }
-  .fs:hover, .fs:focus-visible { transform: translateY(-5px) scale(1.04); transition-delay: 0s; filter: drop-shadow(0 8px 6px rgba(0,0,0,0.22)); }
+  .fs:hover, .fs:focus-visible { transform: translateY(-4px) scale(1.02); transition-delay: 0s; filter: drop-shadow(0 8px 6px rgba(0,0,0,0.22)); }
 }
 @media (max-width: 420px) { .funnel { grid-template-columns: 6rem minmax(0, 1fr); gap: 0.4rem; } .flabels span { font-size: 0.8rem; } }
 
@@ -309,10 +309,12 @@ details.full.closing[open] > summary::after { transform: none; }
 .stat .k { display: block; margin-top: 0.3rem; font-size: 0.82rem; line-height: 1.35; color: var(--muted); }
 .pair .stats { grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); margin: 0.2rem 0 0.7rem; }
 .pair .stat .v { font-size: 1.35rem; }
-.stat { transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+.stat { position: relative; transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
+.stat::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: 0 14px 18px -10px rgba(0, 0, 0, 0.4); opacity: 0; transition: opacity 0.22s ease-out; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .stats { perspective: 700px; }
-  .stat:hover { transform: translateY(-4px) rotateX(4deg); box-shadow: 0 14px 18px -10px rgba(0, 0, 0, 0.4); background: color-mix(in srgb, var(--panel) 70%, var(--paper)); }
+  .stat:hover { transform: translateY(-4px) rotateX(4deg); }
+  .stat:hover::after { opacity: 1; }
 }
 .problem { margin: 1.1rem 0 0; max-width: 40rem; }
 .problem b { display: block; margin-bottom: 0.2rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
@@ -374,7 +376,7 @@ footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line
   .j-tabs button { flex: 1 1 0; padding-inline: 0.4rem; }
   .ledger th { width: 48%; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-property: opacity, color, border-color, background-color !important; transition-delay: 0s !important; } }
 </style>
 </head>
 <body>
@@ -823,7 +825,7 @@ window.addEventListener('beforeprint', function () {
   if (funnel && !calm && 'IntersectionObserver' in window) {
     funnel.classList.add('pending');
     var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { funnel.classList.remove('pending'); io.disconnect(); }
+      if (entries[0].isIntersecting) { funnel.classList.add('revealing'); funnel.classList.remove('pending'); io.disconnect(); setTimeout(function () { funnel.classList.remove('revealing'); }, 1400); }
     }, { threshold: 0.4 });
     io.observe(funnel);
   }
